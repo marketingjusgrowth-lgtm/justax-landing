@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JusTax | Tecnologia que Estrutura Escritórios no Digital</title>
+  <meta name="description" content="A JusTax transforma escritórios de advocacia em máquinas de crescimento digital. IA, tráfego pago e gestão comercial para advogados." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-light: #EFF6FF;
+      --blue-mid: #DBEAFE;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --white: #FFFFFF;
+      --gray-bg: #F8FAFC;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(37,99,235,0.10);
+      --shadow-lg: 0 12px 48px rgba(37,99,235,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo svg { width: 44px; height: 44px; }
+    .nav-logo-text { font-size: 1.5rem; font-weight: 800; color: var(--blue); letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 0.95rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue); color: var(--white);
+      padding: 10px 24px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #2563EB 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 120px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { max-width: 800px; text-align: center; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: #93C5FD; padding: 8px 20px; border-radius: 100px;
+      font-size: 0.85rem; font-weight: 500; margin-bottom: 32px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge span { width: 6px; height: 6px; background: #34D399; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.15; letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+    .hero h1 em { color: #60A5FA; font-style: normal; }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: #CBD5E1; line-height: 1.7; margin-bottom: 48px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--white); color: var(--blue);
+      padding: 16px 36px; border-radius: 10px;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.4); color: var(--white);
+      padding: 16px 36px; border-radius: 10px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+    .hero-stats {
+      display: flex; gap: 48px; justify-content: center;
+      margin-top: 64px; flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat strong { display: block; font-size: 2rem; font-weight: 800; color: var(--white); }
+    .hero-stat span { font-size: 0.85rem; color: #94A3B8; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 96px 5%; }
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-light); color: var(--blue);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -1px; line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.1rem; color: var(--text-muted); line-height: 1.7;
+      max-width: 620px;
+    }
+    .section-header { margin-bottom: 64px; }
+
+    /* ── COMO FUNCIONA ── */
+    .how { background: var(--gray-bg); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+    .step {
+      background: var(--white); border-radius: var(--radius);
+      padding: 40px 32px; position: relative;
+      border: 1px solid var(--border);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .step:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--blue); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; margin-bottom: 24px;
+    }
+    .step h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+    .step p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+    .step-arrow {
+      position: absolute; right: -20px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--blue); font-size: 1.5rem; font-weight: 300;
+      display: none;
+    }
+
+    /* ── SERVIÇOS ── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .service-card {
+      border-radius: var(--radius); padding: 40px 32px;
+      border: 1px solid var(--border);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--blue), #60A5FA);
+      opacity: 0; transition: opacity .3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: var(--blue-light); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; font-size: 1.8rem;
+    }
+    .service-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+    .service-card p { color: var(--text-muted); line-height: 1.65; font-size: 0.95rem; margin-bottom: 20px; }
+    .service-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .service-card ul li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.9rem; color: var(--text-muted);
+    }
+    .service-card ul li::before {
+      content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ── RESULTADOS ── */
+    .results {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+      color: var(--white);
+    }
+    .results .section-title { color: var(--white); }
+    .results .section-sub { color: #94A3B8; }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px; background: rgba(255,255,255,0.08); border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .result-item {
+      padding: 48px 32px; background: rgba(255,255,255,0.03);
+      text-align: center; transition: background .3s;
+    }
+    .result-item:hover { background: rgba(255,255,255,0.07); }
+    .result-num {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 900; color: #60A5FA; letter-spacing: -2px;
+      margin-bottom: 8px;
+    }
+    .result-label { font-size: 0.95rem; color: #94A3B8; line-height: 1.4; }
+
+    /* ── DEPOIMENTOS ── */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .testimonial-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 40px 32px; border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .stars { display: flex; gap: 4px; margin-bottom: 20px; }
+    .stars span { color: #FBBF24; font-size: 1.1rem; }
+    .testimonial-text {
+      font-size: 1rem; line-height: 1.75; color: var(--text);
+      margin-bottom: 28px; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 16px; }
+    .author-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #1D4ED8);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: var(--white); font-size: 1.1rem; flex-shrink: 0;
+    }
+    .author-info strong { display: block; font-weight: 700; font-size: 0.95rem; }
+    .author-info span { font-size: 0.85rem; color: var(--text-muted); }
+    .highlight-card {
+      background: linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%);
+      border: none;
+    }
+    .highlight-card .testimonial-text,
+    .highlight-card .author-info strong,
+    .highlight-card .author-info span { color: var(--white); }
+    .highlight-card .author-avatar { background: rgba(255,255,255,0.2); }
+
+    /* ── ARTIGOS ── */
+    .articles { background: var(--gray-bg); }
+    .articles-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .article-card {
+      background: var(--white); border-radius: var(--radius);
+      overflow: hidden; border: 1px solid var(--border);
+      transition: transform .3s, box-shadow .3s;
+      text-decoration: none; color: inherit; display: flex; flex-direction: column;
+    }
+    .article-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .article-thumb {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative; overflow: hidden;
+    }
+    .article-thumb.t1 { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+    .article-thumb.t2 { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); }
+    .article-thumb.t3 { background: linear-gradient(135deg, #FFF7ED, #FED7AA); }
+    .article-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+    .article-tag {
+      display: inline-block;
+      background: var(--blue-light); color: var(--blue);
+      padding: 4px 12px; border-radius: 100px;
+      font-size: 0.75rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: 12px; }
+    .article-body p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; flex: 1; margin-bottom: 20px; }
+    .article-meta { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-muted); }
+    .article-meta span { font-weight: 500; }
+    .read-more {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--blue); font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; margin-top: 16px;
+    }
+    .read-more::after { content: '→'; transition: transform .2s; }
+    .article-card:hover .read-more::after { transform: translateX(4px); }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      text-align: center; padding: 96px 5%;
+    }
+    .cta-section h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900; color: var(--white); margin-bottom: 20px; letter-spacing: -1px;
+    }
+    .cta-section p { color: #BFDBFE; font-size: 1.1rem; margin-bottom: 48px; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: var(--white);
+      padding: 16px 36px; border-radius: 10px;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+    .btn-whatsapp svg { width: 22px; height: 22px; fill: white; }
+    .btn-white {
+      background: var(--white); color: var(--blue);
+      padding: 16px 36px; border-radius: 10px;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      transition: transform .2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0F172A; color: #94A3B8;
+      padding: 64px 5% 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: 0.9rem; line-height: 1.7; margin-top: 16px; }
+    .footer-col h4 { color: var(--white); font-weight: 700; margin-bottom: 20px; font-size: 0.95rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: #94A3B8; text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+    .footer-col ul li a:hover { color: #60A5FA; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 32px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-bottom p { font-size: 0.85rem; }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: #94A3B8; text-decoration: none; font-size: 0.85rem;
+      transition: background .2s, color .2s;
+    }
+    .social-link:hover { background: var(--blue); color: var(--white); }
+
+    /* ── FLOATING WHATSAPP ── */
+    .whatsapp-float {
+      position: fixed; bottom: 32px; right: 32px; z-index: 999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366; color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+      animation: float 3s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+    @keyframes float {
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+    }
+    .whatsapp-tooltip {
+      position: absolute; right: 70px; top: 50%;
+      transform: translateY(-50%);
+      background: var(--text); color: var(--white);
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 500; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+    /* ── FADE IN ANIMATION ── */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+      .nav-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="36" height="36" rx="4" fill="#EFF6FF"/>
+      <!-- Diamond -->
+      <polygon points="22,6 38,22 22,38 6,22" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+      <!-- Inner diamond small -->
+      <polygon points="22,13 29,22 22,31 15,22" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <!-- Vertical bar -->
+      <rect x="20.5" y="15" width="3" height="14" rx="1.5" fill="#2563EB"/>
+      <!-- Base line -->
+      <rect x="15" y="36" width="14" height="3" rx="1.5" fill="#2563EB"/>
+    </svg>
+    <span class="nav-logo-text">JusTax</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#artigos">Artigos</a></li>
+  </ul>
+  <a href="https://wa.me/5500000000000" class="nav-cta" target="_blank">Falar com especialista</a>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span>
+      Tecnologia exclusiva para advogados
+    </div>
+    <h1>Seu escritório no <em>digital de verdade</em>, com resultado que aparece</h1>
+    <p>A JusTax estrutura escritórios de advocacia no ambiente digital com inteligência artificial, tráfego pago estratégico e gestão comercial profissional. Mais clientes, mais autoridade, mais faturamento.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5500000000000" class="btn-primary" target="_blank">Quero estruturar meu escritório →</a>
+      <a href="#como-funciona" class="btn-outline">Como funciona</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>+200</strong>
+        <span>escritórios atendidos</span>
+      </div>
+      <div class="hero-stat">
+        <strong>3x</strong>
+        <span>mais captação de clientes</span>
+      </div>
+      <div class="hero-stat">
+        <strong>98%</strong>
+        <span>de satisfação</span>
+      </div>
+      <div class="hero-stat">
+        <strong>30 dias</strong>
+        <span>para primeiros resultados</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="how" id="como-funciona">
+  <div class="section-header fade-in">
+    <span class="section-tag">Processo</span>
+    <h2 class="section-title">Da invisibilidade ao <br/>crescimento em 4 etapas</h2>
+    <p class="section-sub">Nosso método exclusivo foi desenvolvido para escritórios que querem parar de depender de indicações e construir uma máquina de crescimento digital sustentável.</p>
+  </div>
+  <div class="steps">
+    <div class="step fade-in">
+      <div class="step-num">01</div>
+      <h3>Diagnóstico Estratégico</h3>
+      <p>Mapeamos toda a estrutura comercial e digital do seu escritório, identificando gargalos e oportunidades de crescimento imediato.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">02</div>
+      <h3>Estruturação Digital</h3>
+      <p>Criamos sua presença digital de autoridade: site, perfis, conteúdo jurídico e posicionamento de marca para atrair o cliente ideal.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">03</div>
+      <h3>Geração de Demanda</h3>
+      <p>Ativamos campanhas de tráfego pago segmentadas para advogados, gerando leads qualificados com alto potencial de conversão.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">04</div>
+      <h3>Gestão e Escala</h3>
+      <p>Implantamos processos comerciais com apoio de IA para qualificar, nutrir e converter leads automaticamente enquanto você advoga.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-header fade-in">
+    <span class="section-tag">Serviços</span>
+    <h2 class="section-title">Tudo que seu escritório <br/>precisa para crescer</h2>
+    <p class="section-sub">Soluções integradas de tecnologia, marketing e gestão comercial pensadas exclusivamente para o universo jurídico.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">🏗️</div>
+      <h3>Modulação Comercial</h3>
+      <p>Estruturamos o processo comercial do seu escritório do zero: scripts de atendimento, funil de vendas jurídico e CRM integrado para nunca mais perder um lead.</p>
+      <ul>
+        <li>Funil de vendas jurídico</li>
+        <li>Scripts de atendimento e proposta</li>
+        <li>CRM para escritórios</li>
+        <li>Treinamento da equipe</li>
+        <li>Métricas e acompanhamento</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🤖</div>
+      <h3>Inteligência Artificial</h3>
+      <p>Aplicamos IA jurídica para automatizar tarefas operacionais, qualificar leads, responder consultas iniciais e gerar conteúdo de autoridade em escala.</p>
+      <ul>
+        <li>Chatbot jurídico inteligente</li>
+        <li>Qualificação automática de leads</li>
+        <li>Geração de conteúdo com IA</li>
+        <li>Resumos e análise de documentos</li>
+        <li>Automação de follow-up</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📈</div>
+      <h3>Tráfego Pago Jurídico</h3>
+      <p>Campanhas no Google, Instagram e Meta altamente segmentadas para o público jurídico. Leads qualificados com interesse real no seu serviço.</p>
+      <ul>
+        <li>Google Ads para advogados</li>
+        <li>Meta Ads segmentado</li>
+        <li>Landing pages de alta conversão</li>
+        <li>Remarketing estratégico</li>
+        <li>Relatórios semanais de ROI</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📱</div>
+      <h3>Social Media Jurídico</h3>
+      <p>Produção de conteúdo jurídico de qualidade que educa, engaja e converte. Posicionamento de autoridade nas redes sociais para atrair o cliente certo.</p>
+      <ul>
+        <li>Planejamento editorial mensal</li>
+        <li>Produção de posts e reels</li>
+        <li>Copy jurídico persuasivo</li>
+        <li>Gestão de comentários e DMs</li>
+        <li>Estratégia de autoridade digital</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results" id="resultados">
+  <div class="section-header fade-in" style="text-align:center;">
+    <span class="section-tag" style="background:rgba(255,255,255,0.1);color:#60A5FA;">Impacto Real</span>
+    <h2 class="section-title">Números que comprovam <br/>nossa metodologia</h2>
+    <p class="section-sub" style="margin:0 auto;">Resultados reais de escritórios que já estruturaram seu crescimento digital com a JusTax.</p>
+  </div>
+  <div class="results-grid fade-in">
+    <div class="result-item">
+      <div class="result-num">+340%</div>
+      <div class="result-label">Aumento médio em<br/>captação de clientes</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">R$85k</div>
+      <div class="result-label">Faturamento médio<br/>gerado por mês</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">72h</div>
+      <div class="result-label">Tempo para o<br/>primeiro lead digital</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">4.2x</div>
+      <div class="result-label">Retorno sobre<br/>investimento em mídia</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">+200</div>
+      <div class="result-label">Escritórios<br/>estruturados</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-header fade-in">
+    <span class="section-tag">Depoimentos</span>
+    <h2 class="section-title">O que dizem os advogados <br/>que já transformaram seu escritório</h2>
+    <p class="section-sub">Histórias reais de profissionais que pararam de depender de indicação e passaram a crescer de forma previsível e digital.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card highlight-card fade-in">
+      <div class="stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="testimonial-text">"Em 45 dias com a JusTax, meu escritório saiu de 2 consultas por semana para mais de 20 leads qualificados mensais. A estruturação comercial mudou completamente como recebo e fecho clientes. O retorno foi muito além do que eu esperava."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">DR</div>
+        <div class="author-info">
+          <strong>Dr. Rafael Monteiro</strong>
+          <span>Advogado Tributarista · São Paulo/SP</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="testimonial-text">"Sempre tive medo de investir em marketing digital achando que não era para advogados. A JusTax me mostrou que dá sim — e muito. Hoje tenho fila de espera de clientes. O tráfego pago trouxe exatamente o perfil que eu queria atender."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AC</div>
+        <div class="author-info">
+          <strong>Dra. Ana Carolina Vieira</strong>
+          <span>Escritório de Direito de Família · Belo Horizonte/MG</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="testimonial-text">"A automação com IA foi o que mais me surpreendeu. Nosso chatbot qualifica os leads 24h por dia, e quando chego de manhã já tenho uma lista de clientes prontos para fechar. O escritório cresceu 3x sem eu precisar contratar mais pessoas."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">LF</div>
+        <div class="author-info">
+          <strong>Dr. Lucas Ferreira</strong>
+          <span>Sócio Fundador · Ferreira & Associados · Curitiba/PR</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="testimonial-text">"Nossa presença nas redes sociais era inexistente. Em 3 meses a JusTax nos posicionou como referência em direito trabalhista na nossa cidade. O conteúdo que eles produzem é jurídico de verdade — não é genérico. Clientes chegam já nos conhecendo."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PL</div>
+        <div class="author-info">
+          <strong>Dra. Patrícia Lima</strong>
+          <span>Especialista em Direito Trabalhista · Recife/PE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTIGOS -->
+<section class="articles" id="artigos">
+  <div class="section-header fade-in">
+    <span class="section-tag">Conhecimento</span>
+    <h2 class="section-title">Artigos para advogados <br/>que querem crescer no digital</h2>
+    <p class="section-sub">Conteúdo estratégico sobre marketing jurídico, tecnologia e gestão comercial para escritórios de advocacia.</p>
+  </div>
+  <div class="articles-grid">
+    <a href="#" class="article-card fade-in">
+      <div class="article-thumb t1">🤖</div>
+      <div class="article-body">
+        <span class="article-tag">Inteligência Artificial</span>
+        <h3>Como a IA está transformando a captação de clientes para advogados em 2025</h3>
+        <p>Descubra como escritórios de advocacia estão usando inteligência artificial para automatizar o primeiro contato com o cliente e multiplicar conversões sem aumentar a equipe.</p>
+        <div class="article-meta">
+          <span>JusTax</span> · 8 min de leitura
+        </div>
+        <span class="read-more">Ler artigo completo</span>
+      </div>
+    </a>
+    <a href="#" class="article-card fade-in">
+      <div class="article-thumb t2">📊</div>
+      <div class="article-body">
+        <span class="article-tag">Tráfego Pago</span>
+        <h3>Tráfego pago para advogados: o guia definitivo para gerar leads qualificados</h3>
+        <p>Entenda as particularidades do marketing jurídico no Google e Meta Ads, as regras da OAB e como criar campanhas que geram clientes reais para o seu escritório.</p>
+        <div class="article-meta">
+          <span>JusTax</span> · 12 min de leitura
+        </div>
+        <span class="read-more">Ler artigo completo</span>
+      </div>
+    </a>
+    <a href="#" class="article-card fade-in">
+      <div class="article-thumb t3">💼</div>
+      <div class="article-body">
+        <span class="article-tag">Gestão Comercial</span>
+        <h3>Funil de vendas jurídico: como estruturar o processo comercial do seu escritório</h3>
+        <p>Aprenda a criar um processo comercial previsível que transforma consultas em contratos assinados, sem depender de indicações e sem precisar vender de forma agressiva.</p>
+        <div class="article-meta">
+          <span>JusTax</span> · 10 min de leitura
+        </div>
+        <span class="read-more">Ler artigo completo</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="fade-in">
+    <h2>Pronto para estruturar seu<br/>escritório no digital?</h2>
+    <p>Fale agora com um especialista da JusTax e descubra como podemos<br/>transformar seu escritório em uma máquina de crescimento digital.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5500000000000" class="btn-whatsapp" target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Falar no WhatsApp agora
+      </a>
+      <a href="#servicos" class="btn-white">Conhecer os serviços</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:40px;height:40px">
+          <polygon points="22,6 38,22 22,38 6,22" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+          <polygon points="22,13 29,22 22,31 15,22" fill="none" stroke="#2563EB" stroke-width="2"/>
+          <rect x="20.5" y="15" width="3" height="14" rx="1.5" fill="#2563EB"/>
+          <rect x="15" y="36" width="14" height="3" rx="1.5" fill="#2563EB"/>
+        </svg>
+        <span style="font-size:1.3rem;font-weight:800;color:#2563EB;margin-left:10px;">JusTax</span>
+      </a>
+      <p style="margin-top:16px">Tecnologia que estrutura escritórios de advocacia no digital. Mais clientes, mais autoridade, mais crescimento — de forma previsível e escalável.</p>
+      <div style="margin-top:20px;display:flex;gap:8px;">
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#servicos">Modulação Comercial</a></li>
+        <li><a href="#servicos">Inteligência Artificial</a></li>
+        <li><a href="#servicos">Tráfego Pago</a></li>
+        <li><a href="#servicos">Social Media</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Sobre a JusTax</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#artigos">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:contato@justax.com.br">contato@justax.com.br</a></li>
+        <li><a href="#">Agendamento Online</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 JusTax Tecnologia Jurídica. Todos os direitos reservados.</p>
+    <p>CNPJ: 00.000.000/0001-00</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
+  <div class="whatsapp-tooltip">Falar no WhatsApp</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#2563EB' : '';
+    });
+  });
+
+  // Counter animation
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1500;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const val = Math.floor(progress * target);
+      el.textContent = (suffix === '%' ? '+' : '') + val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const resultsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.result-num');
+        const data = [340, 85, 72, 4.2, 200];
+        const suffixes = ['%', 'k', 'h', 'x', ''];
+        const prefixes = ['+', 'R$', '', '', '+'];
+        nums.forEach((el, i) => {
+          el.textContent = prefixes[i] + data[i] + suffixes[i];
+        });
+        resultsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const resultsGrid = document.querySelector('.results-grid');
+  if (resultsGrid) resultsObserver.observe(resultsGrid);
+</script>
+</body>
+</html>
